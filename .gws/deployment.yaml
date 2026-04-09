@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: java-maven-generic
+  namespace: java-maven-generic
+  labels:
+    app: java-maven-generic
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: java-maven-generic
+  template:
+    metadata:
+      labels:
+        app: java-maven-generic
+    spec:
+      containers:
+      - name: java-maven-generic
+        image: java-maven-generic
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
+          name: http
+          protocol: TCP
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "200m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+      restartPolicy: Always
