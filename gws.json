@@ -1,6 +1,9 @@
 {
   "name": "java-maven-generic",
   "version": "1.0.0",
+  "registry": {
+    "mode": "local"
+  },
   "services": [
     {
       "name": "java-maven-generic",
